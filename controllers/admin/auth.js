@@ -1,9 +1,14 @@
 const Account = require('../../model/account');
 const mdf = require('md5');
 module.exports.login = async (req,res) => {
-    res.render("admin/pages/auth/login",{
-        pageTitle: "Account Created",
-    })
+    if(req.cookies.token){
+        res.redirect('admin/dashboard');
+    } else{
+        res.render("admin/pages/auth/login",{
+            pageTitle: "Account Created",
+        })        
+    }
+
 }
 module.exports.loginPost = async (req,res) => {
     const email = req.body.email;

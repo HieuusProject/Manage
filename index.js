@@ -10,6 +10,7 @@ const databased = require("./config/databased.js");
 const systemconfig = require("./config/system");
 const router = require("./router/client/indexrouter.js");
 const adminrouter = require("./router/admin/indexrouter.js");
+const moment = require('moment');
 require("dotenv").config();
 
 databased.connect();
@@ -32,6 +33,8 @@ router(app);//lời gọi hàm
 adminrouter(app);
 
 app.locals.prefixadmin = systemconfig.prefixadmin
+app.locals.moment = moment;
+
 app.use(express.static(`${__dirname}/publics`));
 
 app.listen(port, () => {

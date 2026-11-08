@@ -19,11 +19,25 @@ const productssche = new mongoose.Schema(
             type: String,
             slug: "title",
         },
+        createBy: {
+            accountId: String,
+            createdAt: Date
+        },
         deleted: {
             type: Boolean,
             default: false
         },
-        datedelete: Date
+        deleteBy: {
+            accountId: String,
+            deleteAt: Date
+        },
+        updateBy: [
+            {
+                accountId: String,
+                updatedAt: Date
+            }          
+        ],
+
     },
     {
         timestamp: true

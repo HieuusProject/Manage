@@ -1,31 +1,34 @@
 extends ../../layout/default.pug
 block main
-    h1(class=mb-4) Edit Permission
-    form(
-        action=`/admin/roles/edit/${record.id}?_method=PATCH`
-        method="POST"
-    )
-        div(class="form-group")
-        label(for="title") Title
-        input(
-            type="text"
-            class="form-control"
-            id="title"
-            name="title"
-            required
-            value=record.title
+    if (role.permission.includes("permissions_edit"))
+        h1(class=mb-4) Edit Permission
+        form(
+            action=`/admin/roles/edit/${record.id}?_method=PATCH`
+            method="POST"
         )
-        div(class="form-group")
-        label(for="desc") Description
-        input(
-            type="text"
-            class="form-control"
-            id="desc"
-            name="description"
-            value= record.description
-        )
-        div(class="form-group")
-            button(
-                type="submit"
-                class="btn btn-primary"
-            ) Updating
+            div(class="form-group")
+            label(for="title") Title
+            input(
+                type="text"
+                class="form-control"
+                id="title"
+                name="title"
+                required
+                value=record.title
+            )
+            div(class="form-group")
+            label(for="desc") Description
+            input(
+                type="text"
+                class="form-control"
+                id="desc"
+                name="description"
+                value= record.description
+            )
+            div(class="form-group")
+                button(
+                    type="submit"
+                    class="btn btn-primary"
+                ) Updating
+    else 
+        h1 You Have Not Permission To This Site

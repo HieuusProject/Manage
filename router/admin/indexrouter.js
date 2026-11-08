@@ -8,11 +8,7 @@ const system_config = require("../../config/system.js");
 const adminRoles = require('./routerRoles.js');
 module.exports = (app) => {
     const path_admin = system_config.prefixadmin;
-    app.use(
-        path_admin + "/dashboard",
-        authMiddware.requireAuth,
-        dashboardRouter
-    );
+    app.use(path_admin + "/dashboard",authMiddware.requireAuth,dashboardRouter);
     app.use(path_admin + "/products",authMiddware.requireAuth,productRouter);
     app.use(path_admin + "/products-category",authMiddware.requireAuth,categoryRouter);
     app.use(path_admin + "/roles",authMiddware.requireAuth,adminRoles);

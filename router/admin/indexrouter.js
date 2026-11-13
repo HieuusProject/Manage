@@ -6,6 +6,7 @@ const authMiddware = require('../../middleware/admin/middwareAuth.js');
 const authRouter = require("./authRouter.js");
 const system_config = require("../../config/system.js");
 const adminRoles = require('./routerRoles.js');
+const profile = require('./myAccount.js');
 module.exports = (app) => {
     const path_admin = system_config.prefixadmin;
     app.use(path_admin + "/dashboard",authMiddware.requireAuth,dashboardRouter);
@@ -13,5 +14,6 @@ module.exports = (app) => {
     app.use(path_admin + "/products-category",authMiddware.requireAuth,categoryRouter);
     app.use(path_admin + "/roles",authMiddware.requireAuth,adminRoles);
     app.use(path_admin + "/account",authMiddware.requireAuth,accountRouter);
+    app.use(path_admin + "/profile",authMiddware.requireAuth,profile);
     app.use(path_admin + "/auth",authRouter);
 };

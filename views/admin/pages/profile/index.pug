@@ -1,0 +1,23 @@
+extends ../../layout/default.pug
+block main
+    h1(class="mb-4") Profile
+    if (user.avatar)
+        img(src=user.avatar width="150px" class="mb-3")
+    else
+        img(src="/admin/images/avatar.png" width="150px" class="mb-3")
+    if (user.fullname)
+        p Name: <b>#{user.fullname}</b>
+    if (user.email)
+        p Email: <b>#{user.email}</b>
+    if (user.phone)
+        p Phone Numbers: <b>#{user.phone}</b>
+    p
+    span Status:
+    span
+        <b>#{user.status === "active" ? "Hoạt động": "Dừng hoat động"}</b>
+    if (role.title)
+        p Permission: <b>#{role.title}</b>
+    a(
+        href=`/admin/profile/edit`
+        class="btn btn-primary"
+    ) Change Information

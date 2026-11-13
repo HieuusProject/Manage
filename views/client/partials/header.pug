@@ -1,3 +1,4 @@
+include ../mixins/subMenu.pug
 header.header 
     .container 
         .row.align-item-center 
@@ -11,9 +12,12 @@ header.header
                         li
                             a(href="/") Mainmenu
                         li
-                            a(href="/products") Products
-                        li 
                             a(href="/admin/dashboard") Admin Center
+                        li(class = "sub-menu")
+                            -const pathProduct = "/product"
+                            a(href="/products") Products
+                                +subMenu(layout,pathProduct)
+                            
 
 
 

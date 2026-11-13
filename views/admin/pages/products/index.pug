@@ -133,15 +133,17 @@ block main
                                                 p #{moment(updateBy.updatedAt).format("DD/MM/YYYY hh:mm:ss")}
 
                                     td
-                                        a(
-                                            href=`/admin/products/edit/${item.id}`
-                                            class="btn btn-warning btn-sm"
-                                        ) Editing
-                                        button(
-                                            class="btn btn-danger btn-sm ml-1"
-                                            button-delete
-                                            data-id=item.id
-                                        ) Deletes
+                                        if (role.permission.includes("products_edit"))
+                                            a(
+                                                href=`/admin/products/edit/${item.id}`
+                                                class="btn btn-warning btn-sm"
+                                            ) Editing
+                                        if (role.permission.includes("products_delete"))
+                                            button(
+                                                class="btn btn-danger btn-sm ml-1"
+                                                button-delete
+                                                data-id=item.id
+                                            ) Deletes
                 nav
                     +pages(objectpani.currentpages,objectpani.totalpage)
         form(

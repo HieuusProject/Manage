@@ -69,3 +69,20 @@ if(permissionDefault){
         })
     })
 }
+
+const buttoNDelete = document.querySelectorAll("[buttonDelete]");
+if(buttoNDelete){
+    const formDelete = document.querySelector("#form-delete");
+    const path = formDelete.getAttribute("data-path");
+    buttoNDelete.forEach(button => {
+        button.addEventListener("click",() => {
+            const isConfrim = confirm("Are you sure?");
+            if(isConfrim){
+                const id = button.getAttribute("admin-id");
+                const action = `/${path}/${id}?_method=PATCH`;
+                formDelete.action = action;
+                formDelete.submit();
+            }
+        })
+    })
+}

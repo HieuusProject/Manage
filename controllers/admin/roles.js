@@ -59,4 +59,15 @@ module.exports.patchChossiePermission = async (req,res) => {
     }
     res.redirect("/admin/roles/permissions")
     // res.send("quandong")
-}       
+}
+module.exports.delete = async (req,res) => {
+    const id = req.params.id;
+    await Role.updateOne({_id: id},{
+        deleted: true,
+        deleteBy: {
+            accountId: res.locals.user.id,
+            deleteAt: new Date(),
+        }
+    });
+    res.redirect('/admin/roles');
+}

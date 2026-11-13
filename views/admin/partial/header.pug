@@ -8,5 +8,9 @@ header.header
                 div(class="text-right")
                     a(
                         href="/admin/auth/logout"
-                        class="btn btn-danger btn-sm"
+                        class="btn btn-primary btn btn-sm"
                     ) Log Out
+                    a(
+                        href="/admin/profile"
+                        class="btn btn-danger btn-sm mr-2"
+                    ) #{user.fullname}

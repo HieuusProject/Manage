@@ -11,7 +11,11 @@ const roleSchema = new mongoose.Schema(
             type: Boolean,
             default: false
         },
-        datedelete: Date
+        datedelete: Date,
+        deleteBy: {
+            accountId: String,
+            deleteAt: Date
+        }
     },
     {
         timestamp: true

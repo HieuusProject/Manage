@@ -2,10 +2,9 @@ const Account = require('../../model/account');
 const Role = require('../../model/roleModel');
 const mdf = require('md5');
 module.exports.index = async (req,res) => {
-        // const role = await Role.find({
-        //     deleted: false
-        // });
-        // console.log(role)
+    // const role01 = await Role.find({
+    //     deleted: false
+    // });
     let find = {
         deleted: false,
     };

@@ -9,6 +9,7 @@ const productssche = new mongoose.Schema(
             default: ""
         },
         description: String,
+        featured: Number,
         price: Number,
         discountPercentage: Number,
         stock: Number,
@@ -40,7 +41,7 @@ const productssche = new mongoose.Schema(
 
     },
     {
-        timestamp: true
+        timestamps: true
     }
 )
 const Products = mongoose.model("products",productssche,"ProductsManagement");

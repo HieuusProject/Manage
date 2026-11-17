@@ -1,4 +1,5 @@
 extends ../../layout/default.pug
+include ../../mixins/childrenSettingcCate.pug
 block main
     if (role.permission.includes("products-category_view"))
         //- - if (messages.error)
@@ -34,7 +35,7 @@ block main
                 )
                     option(value="" ) --Categoies---
                     if(product)
-                        //-select-tree(product,1,Pcate.id)
+                        +treeChildren(records,1,product.parent_id)
 
             div(class="form-group")
                 label(for="desc") Description

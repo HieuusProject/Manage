@@ -1,8 +1,10 @@
 const Products = require("../../model/productsmodel.js");
 const Account = require("../../model/account");
+const ProductsCategory = require("../../model/categoryModel.js");
 const filterStatusHelp = require("../../helpers/filterStatus.js");
 const searchHelp = require("../../helpers/search.js");
 const panihelp = require("../../helpers/pani.js");
+const createHelperTree = require("../../helpers/createTree.js");
 module.exports.index = async (req, res) => {
     const filterStatuss = filterStatusHelp(req.query);
 
@@ -52,7 +54,7 @@ module.exports.index = async (req, res) => {
             updateBy.fullName = userUpdater.fullname;    
         }
 
-        console.log(updateBy);        
+        //console.log(updateBy);        
     }
 
     res.render("admin/pages/products/index",{
@@ -114,8 +116,8 @@ module.exports.changeMulti = async (req, res) => {
             // console.log(ids);
             for(item of ids){
                 let [id,position] = item.split("-");
-                console.log(id);
-                console.log(position);
+                // console.log(id);
+                // console.log(position);
                 position = parseInt(position);
                 await Products.updateOne({ _id: id}, {position: position })
             }
@@ -127,13 +129,28 @@ module.exports.changeMulti = async (req, res) => {
 };
 // res.send(`${status} - ${id}`);
 module.exports.create = async (req,res) => {
-    const records = await Products.find({
+    const find = {
         deleted: false
-    });
-    // const recording = createTreehelper.tree(records);
+    };
+    function createTree(arr, parentId = ""){
+        const tree = [];
+        arr.forEach((item) => {
+            if (item.parent_id === parentId) {
+                const newItem = item;
+                const children = createTree(arr, item.id)
+                if (children.length > 0) {
+                    newItem.children = children;
+                }
+                tree.push(newItem);
+            }
+        });
+        return tree;
+    }
+    const recording =  await ProductsCategory.find(find);
+    const newRecording = createTree(recording)
     res.render("admin/pages/products/create",{
         pageTitle: "New",
-        record: records
+        record: newRecording
     });
 }
 module.exports.createPost = async (req,res) => {
@@ -166,10 +183,14 @@ module.exports.editer = async (req,res) => {
         };
 
         const productIO = await Products.findOne(find)
-        //console.log(productIO)
+        const records = await ProductsCategory.find({
+            deleted: false
+        });
+        const recording = createHelperTree.tree(records);
         res.render("admin/pages/products/edit.pug",{
             pageTitle: "Fixeing",
-            product: productIO
+            product: productIO,
+            records: recording
         }); 
     } catch{
         res.redirect('/admin/products');
@@ -220,3 +241,4 @@ module.exports.detail = async (req,res) => {
     }
     // res.redirect('/admin/products');
 }
+

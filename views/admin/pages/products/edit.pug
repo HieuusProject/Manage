@@ -1,4 +1,6 @@
 extends ../../layout/default.pug
+include ../../mixins/childrenSettingcCate.pug
+
 block main
     if (role.permission.includes("products_edit"))
         - if (messages.error)
@@ -25,6 +27,37 @@ block main
                     name="title"
                     value=product.title
                 )
+            div(class="form-group form-check form-check-inline")
+                input(                
+                    type="radio"
+                    class="form-check-input"
+                    id="featured"
+                    name="featured"
+                    value="1"
+                    checked=(product.featured == "1" ? true : false)
+                )
+                label(for="featured1" class="form-check-label") Nổi bật
+
+            div(class="form-group form-check form-check-inline")
+                input(
+                    type="radio"
+                    class="form-check-input"
+                    id="featured0"
+                    name="featured"
+                    value="0"
+                    checked=(product.featured == "0" ? true : false)
+                )
+                label(for="featured0" class="form-check-label") Không
+            div(class="form-group")
+                label(for="Pcate_id") Categories 
+                select(
+                    name="Pcate_id"
+                    id="Pcate_id"
+                    class="form-control"
+                )
+                    option(value="" ) --Categoies---
+                    if(records)
+                        +treeChildren(records,1,product.Pcate_id)
 
             div(class="form-group")
                 label(for="desc") Description

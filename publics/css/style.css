@@ -43,6 +43,7 @@
   background-color: #ffffff;
   border: 1px solid #e0e0e0;
   border-radius: 8px; /* Bo góc */
+  height: 100%;
   overflow: hidden; /* Cắt phần ảnh thừa để bo góc được áp dụng lên cả ảnh */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); /* Đổ bóng nhẹ tạo chiều sâu */
 }
@@ -54,11 +55,31 @@
   aspect-ratio: 4 / 3; /* Giữ tỉ lệ ảnh cho đều nhau, bạn có thể đổi thành 1/1 nếu muốn vuông */
   object-fit: cover; /* Cắt gọn ảnh, không bị méo */
   display: block;
+  position: relative;
+}
+
+.product-item .inner-image{
+  width: 100%; /* Ảnh luôn rộng bằng khung chứa */
+  aspect-ratio: 4 / 3; /* Giữ tỉ lệ ảnh cho đều nhau, bạn có thể đổi thành 1/1 nếu muốn vuông */
+  border-bottom: 1px solid #ddd;
+  position: relative;
 }
 
 /* --- Định dạng phần khoảng không chứa chữ --- */
 .product-item .inner-content {
   padding: 15px; /* Tạo khoảng trống giữa viền và chữ */
+}
+
+.product-item .inner-featured {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: green;
+    color:white;
+    padding: 3px 6px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 8px;
 }
 
 /* --- Tên sản phẩm --- */
@@ -102,6 +123,7 @@
     display: block;
     color: inherit;
     text-decoration: none;
+    height: 100%;
 }
 /* ==========================================================================
    TRANG CHI TIẾT SẢN PHẨM — nền trắng, chữ đen

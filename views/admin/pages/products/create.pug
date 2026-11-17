@@ -1,4 +1,6 @@
 extends ../../layout/default.pug
+include ../../mixins/childrenSettingcCate.pug
+
 block main
     if (role.permission.includes("products_create"))
         - if (messages.error)
@@ -33,8 +35,26 @@ block main
                 )
                     option(value="" ) --Categoies---
                     if(record)
-                        //-select-tree(record)
-
+                        +treeChildren(record)
+            div(class="form-group form-check form-check-inline")
+                input(
+                type="radio"
+                class="form-check-input"
+                id="featured1"
+                name="featured"
+                value="1"
+                )
+                label(for="featured1" class="form-check-label") Special
+            div(class="form-group form-check form-check-inline")
+                input(
+                type="radio"
+                class="form-check-input"
+                id="featuredo"
+                name="featured"
+                value="0"
+                checked
+                )
+                label(for="featuredo" class="form-check-label") Nothing
 
             div(class="form-group")
                 label(for="desc") Description

@@ -7,7 +7,7 @@ module.exports.category = async (req,res) => {
     };
     const recording =  await ProductsCategory.find(find);
     const newRecording = createHelperTree.tree(recording)
-    const records = await ProductsCategory.find(find);
+    //const records = await ProductsCategory.find(find);
     res.render("admin/pages/products-category/index", {
         pageTitle: "CATEGORY",
         records: newRecording
@@ -46,15 +46,22 @@ module.exports.createCategory = async (req,res) => {
 
 //logic nhan tu trang create
 module.exports.createCatePost = async (req,res) => {
-    if(req.body.position == ""){
-        const countproducts = await ProductsCategory.countDocuments({})
-        req.body.position = countproducts + 1;
+    const permis = res.locals.role.premission
+    if(permis.includes("products-category_create")){
+        if(req.body.position == ""){
+            const countproducts = await ProductsCategory.countDocuments({})
+            req.body.position = countproducts + 1;
+        } else{
+            req.body.position = parseInt(req.body.position);
+        }
+        const record = new ProductsCategory(req.body);
+        await record.save();
+        res.redirect('/admin/products-category');
     } else{
-        req.body.position = parseInt(req.body.position);
+        res.redirect('/admin/products-category');
+        return;
     }
-    const record = new ProductsCategory(req.body);
-    await record.save();
-    res.redirect('/admin/products-category');
+
 }
 module.exports.fixxing = async (req,res) => {
     try{
@@ -65,16 +72,16 @@ module.exports.fixxing = async (req,res) => {
         const records = await ProductsCategory.find({
             deleted: false
         });
-        // const recording = createTreehelper.tree(records);
+        const recording = createHelperTree.tree(records);
 
         res.render("admin/pages/products-category/edit",{
             pageTitle: "Fixxing",
-            product: findOne
-            // recording: records
+            product: findOne,
+            records: recording
         })
     } catch{
         res.redirect('/admin/products-category')
-        console.log("failed")
+        //console.log("failed")
     }
 
 }
@@ -93,9 +100,9 @@ module.exports.editPatch = async (req,res) => {
     req.body.position = parseInt(req.body.position);
     try{
         await ProductsCategory.updateOne({ _id:id} , req.body)
-        console.log("successFull Updating")
+        //console.log("successFull Updating")
     } catch{
-        console.log("Failel Updating")
+        //console.log("Failel Updating")
     }
     res.redirect('/admin/products-category');
 };  

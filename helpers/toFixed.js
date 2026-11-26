@@ -7,3 +7,9 @@ module.exports.toFixed = (feature) => {
     })    
     return newFeature
 }
+module.exports.toFixed2 = (product) => {
+    product.priceNew = (
+        (product.price * (100- product.discountPercentage))/100
+    ).toFixed(0);
+}
+

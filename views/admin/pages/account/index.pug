@@ -1,73 +1,89 @@
 extends ../../layout/default.pug
 block main
-    h1(class="mb-4") Danh sách tài khoản
+    if (role.permission.includes("account_view"))
+        h1(class="mb-4") Danh sách tài khoản
 
-    .card.mb-3
-        .card-header Danh sách
-        .card-body
-            .row
-                .col-8
-                    a(
-                        href = "/admin/account/create"
-                        class="btn btn-outline-success"
-                    ) + New
-                table(
-                    class = "table table-hover table-sm"
-                    checkbox-multi
-                )
-                    thead
-                        tr
-                            th Nm
-                            th Avatar
-                            th Fulname
-                            th Permissions
-                            th Email
-                            th Status
-                            th Deleted
-                    tbody
-                        each item ,index in records
-                            tr  
-                                td #{index + 1}
-                                td
-                                    img(src=item.avatar style="border-radius: 40px ;width: 50px ;height:50px;")
-                                td 
-                                    a(
-                                        href=`/admin/account/edit/${item.id}`
-                                        class="titleFor"
-                                    ) #{item.fullname}
-                                th #{item.role.title}
-                                th #{item.email}
-                                th 
-                                    if (item.status == "active")
-                                        a(
-                                            href="javascript:;" 
-                                            class = "badge badge-success" 
-                                            buttonchangestt 
-                                            datastatus="active"
-                                            dataid = item.id
-                                        ) #{item.status}    
-                                    else
-                                        a(
-                                            href="javascript:;" 
-                                            class="badge badge-danger" 
-                                            buttonchangestt
-                                            datastatus="inactive"
-                                            dataid=item.id
-                                        ) #{item.status}    
+        .card.mb-3
+            .card-header Danh sách
+            .card-body
+                .row
+                    .col-8
+                        a(
+                            href = "/admin/account/create"
+                            class="btn btn-outline-success"
+                        ) + New
+                    table(
+                        class = "table table-hover table-sm"
+                        checkbox-multi
+                    )
+                        thead
+                            tr
+                                th Nm
+                                th Avatar
+                                th Fulname
+                                th Permissions
+                                th Email
+                                th Status
+                                th Deleted
+                        tbody
+                            each item ,index in records
+                                tr  
+                                    td #{index + 1}
+                                    td
+                                        img(src=item.avatar style="border-radius: 40px ;width: 50px ;height:50px;")
+                                    td 
+                                        if (role.permission.includes("account_edit"))
+                                            a(
+                                                href=`/admin/account/edit/${item.id}`
+                                                class="titleFor"
+                                            ) #{item.fullname}
+                                        else 
+                                            a(
+                                                class="titleFor"
+                                            ) #{item.fullname}
 
-                                th
-                                    button(
-                                        class="btn btn-danger btn-sm ml-1"
-                                        button-delete
-                                        data-id=item.id
-                                    ) Deletes
-    form(
-        action = ""
-        method = "POST"
-        id = "form-change-status"
-        data-path = `${prefixadmin}/account/change-status`
-    )
-    script(src="/admin/js/accountScript.js")
+                                    th #{item.role.title}
+                                    th #{item.email}
+                                    th 
+                                        if (item.status == "active")
+                                            a(
+                                                href="javascript:;" 
+                                                class = "badge badge-success" 
+                                                buttonchangestt 
+                                                datastatus="active"
+                                                dataid = item.id
+                                            ) #{item.status}    
+                                        else
+                                            a(
+                                                href="javascript:;" 
+                                                class="badge badge-danger" 
+                                                buttonchangestt
+                                                datastatus="inactive"
+                                                dataid=item.id
+                                            ) #{item.status}    
+
+                                    th
+                                        if (role.permission.includes("account_delete"))
+                                            button(
+                                                class="btn btn-danger btn-sm ml-1"
+                                                button-delete
+                                                data-id=item.id
+                                            ) Deletes
+        form(
+            action = ""
+            method = "POST"
+            id = "form-change-status"
+            data-path = `${prefixadmin}/account/change-status`
+        )
+        form(
+            action = ""
+            method = "POST"
+            id = "form-delete-item"
+            data-path = `${prefixadmin}/account/delete`
+        )
+        script(src="/admin/js/accountScript.js")
+    else 
+        h1 You Have Not Permission To This Site
     
     
 

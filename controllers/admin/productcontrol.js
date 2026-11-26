@@ -51,7 +51,9 @@ module.exports.index = async (req, res) => {
             const userUpdater = await Account.findOne({
                 _id: updateBy.accountId
             });
-            updateBy.fullName = userUpdater.fullname;    
+            if (userUpdater) {
+                updateBy.fullName = userUpdater.fullname;
+            }
         }
 
         //console.log(updateBy);        

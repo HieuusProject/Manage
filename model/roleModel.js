@@ -15,6 +15,10 @@ const roleSchema = new mongoose.Schema(
         deleteBy: {
             accountId: String,
             deleteAt: Date
+        },
+        rank: {
+            type: Number,
+            unique: true
         }
     },
     {

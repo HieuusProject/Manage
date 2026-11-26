@@ -20,12 +20,20 @@ module.exports.detail = async (req, res) => {
     try{
         const find = {
             deleted: false,
-            slug: req.params.slug,
+            slug: req.params.slugProduct,
             status: "active"
         };
 
         const productIO = await Products.findOne(find)
-        //console.log(productIO)
+        if(productIO.Pcate_id){
+            const category = await Category.findOne({
+                _id: productIO.Pcate_id,
+                status: "active",
+                deleted: false
+            })
+            productIO.category = category;
+        }
+        productIO.priceNew = toFixHelper.toFixed2(productIO)
         res.render("client/pages/products/detail",{
             pageTitle: productIO.title,
             product: productIO

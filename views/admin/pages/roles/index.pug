@@ -17,9 +17,10 @@ block main
                     thead
                         tr
                             th STT
-                            th Nhóm quyền
-                            th Mô tả ngân
-                            th Hành động
+                            th Permissions
+                            th Short Description
+                            th Powers
+                            th Action
                     tbody
                         if(records.length > 0)
                             each item,index in records
@@ -40,6 +41,7 @@ block main
                                             privatea=item.id
                                             href=`/admin/roles/detail/${item.id}`
                                         ) ...More
+                                    td #{item.rank}
                                     td
                                         if (role.permission.includes("permissions_edit"))
                                             a(

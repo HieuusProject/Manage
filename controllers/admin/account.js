@@ -48,14 +48,22 @@ module.exports.createPost = async (req,res) => {
         email: req.body.email,
         deleted: false
     })
-    if(emailExist){
-        res.redirect("/admin/account")
-    } else{
+    const roleRanking = await Role.findOne({
+        _id: req.body.role_id,
+        deleted: false
+    });
+    const localRank = res.locals.role.rank
+    const chooseRank = roleRanking.rank
+    if(((localRank < chooseRank) || (localRank == 1)) && !emailExist){
         req.body.password = mdf(req.body.password);
         const records = new Account(req.body);
         await records.save();
-        res.redirect("/admin/account");        
+        res.redirect("/admin/account");
+    } else{
+        console.log("Fail");
+        res.redirect("/admin/account")      
     }
+    // res.redirect("/admin/account");  
 }
 
 module.exports.edit = async (req,res) => {
@@ -80,23 +88,47 @@ module.exports.edit = async (req,res) => {
 }
 
 module.exports.editPatch = async (req,res) => {
-    // console.log(req.body)
     const id = req.params.id;
     const emailExist = await Account.findOne({
         _id:{ $ne: id},
         email: req.body.email,
         deleted: false
     })
-    if(emailExist){
-        res.redirect("/admin/account")
-        console.log("esixSs")
-    } else{
+    const roleRanking = await Role.findOne({
+        _id: req.body.role_id,
+        deleted: false
+    });
+    const localRank = res.locals.role.rank
+    const chooseRank = roleRanking.rank
+    if(((localRank < chooseRank) || (localRank == 1)) && !emailExist){
         if(req.body.password){
             req.body.password = mdf(req.body.password);
         } else{
             delete req.body.password;
         }
         await Account.updateOne({ _id: id },req.body)
+        console.log("Cebleturation");
         res.redirect("/admin/account");
+    } else{
+        console.log("Fail");
+        res.redirect("/admin/account")      
     }
 }
+
+module.exports.deleteItem = async (req,res) => {
+    const id = req.params.id;
+    const localDelete = await Account.findOne({
+        _id: id,
+        deleted: false
+    });
+    const localRank = res.locals.role.rank
+    const chooseRank = await Role.findOne({
+        _id: localDelete.role_id,
+        deleted: false
+    })
+    if(chooseRank < localRank){
+        await Account.updateOne({_id: id},{deleted: true})
+    }
+    res.redirect("/admin/account")
+}
+

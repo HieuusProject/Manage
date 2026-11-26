@@ -33,8 +33,11 @@ if(table){
             if(name == "id"){
                 inputs.forEach(input => {
                     const id = input.value;
+                    const rank = input.getAttribute("rank");
+                    console.log(rank)
                     permissions.push({
                         id: id,
+                        rank: rank,
                         permissions: []
                     });                    
                 })
@@ -47,7 +50,7 @@ if(table){
                 })
             }
         })
-        if(permissions.length > 0){``
+        if(permissions.length > 0){
             const formchange = document.querySelector("#form-change-permissions");
             const inputpermis = formchange.querySelector("input[name='permissions']");
             inputpermis.value = JSON.stringify(permissions);

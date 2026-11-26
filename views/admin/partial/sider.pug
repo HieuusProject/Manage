@@ -15,6 +15,6 @@
             if(role.permission.includes("permissions_view") && role.permission.includes("permissions_edit"))
                 li 
                     a(href=`${prefixadmin}/roles/permissions`) Choose Permission
-            if(role.title === 'Super Admin')
+            if(role.permission.includes("account_view"))
                 li 
                     a(href=`${prefixadmin}/account`) Account

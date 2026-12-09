@@ -1,6 +1,8 @@
 extends ../../layout/default.pug
 include ../../mixins/boxhead.pug
+include ../../mixins/alert.pug
 block main
+    +alert(2000)
     .product-detail
         .container.my-5
             .row
@@ -32,6 +34,12 @@ block main
                             value="1"
                             min="1"
                             max=product.stock
+                            slug=product.slug
+                        )
+                        input(
+                            type="hidden"
+                            name="slug"
+                            value=product.slug
                         )
                         button(
                             type="submit"

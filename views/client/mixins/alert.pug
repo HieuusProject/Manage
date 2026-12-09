@@ -1,0 +1,14 @@
+mixin alert(time)
+    if messages && messages.error && messages.error.length > 0
+        div(
+            class="alert alert-danger"
+            data-timeset=time
+            show-alert
+        )= messages.error[0]
+
+    if messages && messages.success && messages.success.length > 0
+        div(
+            class="alert alert-success"
+            data-timeset=time
+            show-alert
+        )= messages.success[0]

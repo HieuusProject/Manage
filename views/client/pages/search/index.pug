@@ -1,0 +1,10 @@
+extends ../../layout/default.pug
+include ../../mixins/boxhead.pug
+include ../../mixins/products-layout.pug
+
+block main
+    .container.my-3
+        .row
+            .col-12
+                +box-head("K ết quả tìm kiếm")
+        +product-grid(products)

@@ -47,13 +47,13 @@ module.exports.detail = async (req, res) => {
 }
 
 module.exports.category = async (req,res) => {
-    // console.log(req.params.slugCategory);
+    //console.log(req.params.slugCategory);
     const category = await Category.findOne({
         slug: req.params.slugCategory,
         status: "active",
         deleted: false
     });
-
+    //console.log(category.id)
     const listCategory = await getSubHelper.getSubCategory(category.id)
     const listId = listCategory.map(item => item.id)
     const products_idCategory = await Products.find({
